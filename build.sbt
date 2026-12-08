@@ -5,7 +5,7 @@ lazy val root = (project in file("."))
     name := "cardsignal-bloom-filter"
   )
 libraryDependencies ++= Seq(
-  "com.google.guava" % "guava" % "33.4.8-jre",
+  "org.apache.spark" %% "spark-sketch" % "4.2.0",
   "com.lihaoyi" %% "ujson" % "3.3.0"
 )
 

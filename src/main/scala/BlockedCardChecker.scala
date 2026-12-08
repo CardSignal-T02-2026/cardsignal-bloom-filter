@@ -1,7 +1,6 @@
 package cardsignal.bloom
 
-import com.google.common.hash.{BloomFilter, Funnels}
-import java.nio.charset.StandardCharsets
+import org.apache.spark.util.sketch.BloomFilter
 
 final case class CardCheck(
                             bloomMatch: Boolean,
@@ -10,15 +9,14 @@ final case class CardCheck(
                           )
 
 final class BlockedCardChecker(blockedCards: Set[String]) extends Serializable {
-  private val bloom = BloomFilter.create[CharSequence](
-    Funnels.stringFunnel(StandardCharsets.UTF_8),
-    math.max(1, blockedCards.size),
-    0.01
-  )
-  blockedCards.foreach(cardId => bloom.put(cardId))
+  private val expectedCards = math.max(1L, blockedCards.size.toLong)
+  private val targetFalsePositiveRate = 0.01
+
+  private val bloom = BloomFilter.create(expectedCards, targetFalsePositiveRate)
+  blockedCards.foreach(cardId => bloom.putString(cardId))
 
   def check(cardId: String): CardCheck = {
-    if (!bloom.mightContain(cardId))
+    if (!bloom.mightContainString(cardId))
       CardCheck(false, "SKIPPED", false)
     else if (blockedCards.contains(cardId))
       CardCheck(true, "BLOCKED", true)
