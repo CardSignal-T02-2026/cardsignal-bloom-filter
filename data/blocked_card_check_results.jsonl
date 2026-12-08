@@ -1,0 +1,3 @@
+{"transaction_id":"blocked-card-confirmed","card_id":"0-0","bloom_match":true,"exact_check":"BLOCKED","confirmed_alert":true}
+{"transaction_id":"unlisted-card-no-match","card_id":"0-1","bloom_match":false,"exact_check":"SKIPPED","confirmed_alert":false}
+{"transaction_id":"bloom-false-positive-no-alert","card_id":"56-0","bloom_match":true,"exact_check":"UNLISTED","confirmed_alert":false}

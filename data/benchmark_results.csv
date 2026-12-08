@@ -1,0 +1,3 @@
+method,blocklist_size,positive_lookups,negative_lookups,lookup_rounds,expected_capacity,target_fpr,bit_size,false_positives,true_negatives,false_negatives,observed_fpr,jol_graph_bytes,build_ns,avg_lookup_ns
+Exact Set,3,3,998,100,,,,0,998,0,0.0,168,48400,108.23176823176823
+Bloom Filter,3,3,998,100,3,0.01,64,10,988,0,0.01002004008016032,72,4108300,220.3926073926074

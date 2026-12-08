@@ -10,3 +10,4 @@ libraryDependencies ++= Seq(
 )
 
 Compile / packageBin / mappings += (baseDirectory.value / "data" / "blocked_cards_reference.json") -> "cardsignal/bloom/blocked_cards_reference.json"
+libraryDependencies += "org.openjdk.jol" % "jol-core" % "0.17"
