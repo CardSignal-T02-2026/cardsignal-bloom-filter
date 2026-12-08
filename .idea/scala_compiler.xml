@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ScalaCompilerConfiguration">
+    <option name="separateProdTestSources" value="true" />
+    <profile name="sbt 1" modules="cardsignal-bloom-filter,cardsignal-bloom-filter.main,cardsignal-bloom-filter.test,cardsignal-bloom-filter_6978,cardsignal-bloom-filter_6978.main,cardsignal-bloom-filter_6978.test" />
+  </component>
+</project>
